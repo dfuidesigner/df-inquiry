@@ -13,6 +13,10 @@ import { LeadStatusDialog } from "./lead-status-dialog"
 import { LeadActionDialog } from "./lead-action-dialog"
 import { LeadTimelineDialog } from "./lead-timeline-dialog"
 import {
+  LeadMessageDialog,
+  type LeadMessageChannel,
+} from "./lead-message-dialog"
+import {
   assignLeadAction,
   deleteLeadAction,
   updateLeadStatusAction,
@@ -102,6 +106,16 @@ export function LeadsClient({
   const [actionLead, setActionLead] = useState<LeadRowData | null>(null)
   const [timelineLead, setTimelineLead] = useState<LeadRowData | null>(null)
   const [reassignLead, setReassignLead] = useState<LeadRowData | null>(null)
+  const [messageLead, setMessageLead] = useState<LeadRowData | null>(null)
+  const [messageChannel, setMessageChannel] =
+    useState<LeadMessageChannel>("EMAIL")
+  const [messageSession, setMessageSession] = useState(0)
+
+  function openMessage(lead: LeadRowData, channel: LeadMessageChannel) {
+    setMessageLead(lead)
+    setMessageChannel(channel)
+    setMessageSession((value) => value + 1)
+  }
   const [isCategoryManagerOpen, setIsCategoryManagerOpen] = useState(false)
   const [isImportOpen, setIsImportOpen] = useState(false)
   const isLostView = variant === "lost"
@@ -284,6 +298,8 @@ export function LeadsClient({
           onAssign={handleAssign}
           onQuickStatus={handleQuickStatus}
           onReassign={setReassignLead}
+          onSendEmail={(lead) => openMessage(lead, "EMAIL")}
+          onSendWhatsApp={(lead) => openMessage(lead, "WHATSAPP")}
           onCategoryChange={handleCategoryChange}
           categories={categories}
           filterableStatuses={
@@ -328,6 +344,13 @@ export function LeadsClient({
         lead={timelineLead}
         open={!!timelineLead}
         onOpenChange={(open) => !open && setTimelineLead(null)}
+      />
+      <LeadMessageDialog
+        key={`${messageLead?.id ?? "none"}-${messageChannel}-${messageSession}`}
+        lead={messageLead}
+        initialChannel={messageChannel}
+        open={!!messageLead}
+        onOpenChange={(open) => !open && setMessageLead(null)}
       />
       <LeadReassignDialog
         lead={reassignLead}

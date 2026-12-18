@@ -5,6 +5,8 @@ import {
   Clock,
   Edit3,
   History,
+  Mail,
+  MessageCircle,
   MessageSquare,
   UserRoundCheck,
 } from "lucide-react"
@@ -30,6 +32,8 @@ function iconForAction(action: LeadActionRow) {
   if (action.actionType === "ASSIGNMENT") return UserRoundCheck
   if (action.actionType === "LEAD_UPDATED") return Edit3
   if (action.actionType === "LEAD_CREATED") return Clock
+  if (action.actionType === "EMAIL_MESSAGE") return Mail
+  if (action.actionType === "WHATSAPP_MESSAGE") return MessageCircle
   return MessageSquare
 }
 
@@ -42,6 +46,10 @@ function toneForAction(action: LeadActionRow) {
     return "border-amber-200 bg-amber-50 text-amber-700"
   if (action.actionType === "LEAD_CREATED")
     return "border-slate-200 bg-slate-50 text-slate-700"
+  if (action.actionType === "EMAIL_MESSAGE")
+    return "border-sky-200 bg-sky-50 text-sky-700"
+  if (action.actionType === "WHATSAPP_MESSAGE")
+    return "border-emerald-200 bg-emerald-50 text-emerald-700"
   return "border-violet-200 bg-violet-50 text-violet-700"
 }
 

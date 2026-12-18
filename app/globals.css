@@ -167,3 +167,30 @@ html {
     @apply mx-auto w-full max-w-[1440px] px-6 md:px-15;
   }
 }
+
+
+.animate-marquee-left {
+  animation: 76s linear 0s infinite normal none running marquee-left;
+}
+
+@keyframes marquee-left {
+  0% {
+    transform: translateX(0px);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee-right {
+  animation: 76s linear 0s infinite normal none running marquee-right;
+}
+
+@keyframes marquee-right {
+  0% {
+    transform: translateX(-50%);
+  }
+  100% {
+    transform: translateX(0px);
+  }
+}

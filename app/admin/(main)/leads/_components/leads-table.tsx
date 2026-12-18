@@ -5,6 +5,8 @@ import {
   Edit,
   FileText,
   History,
+  Mail,
+  MessageCircle,
   MoreHorizontal,
   PhoneCall,
   Repeat,
@@ -65,6 +67,8 @@ type LeadsTableProps = {
   onAssign: (lead: LeadRowData, assignedToId: string) => void
   onQuickStatus: (lead: LeadRowData, status: LeadStatus) => void
   onReassign: (lead: LeadRowData) => void
+  onSendEmail: (lead: LeadRowData) => void
+  onSendWhatsApp: (lead: LeadRowData) => void
   categories: LeadCategoryOption[]
   onCategoryChange: (lead: LeadRowData, categoryId: string) => void
   onBulkDeleteRequest: (ids: string[], clearSelection: () => void) => void
@@ -94,6 +98,8 @@ export function LeadsTable({
   onQuickStatus,
   filterableStatuses,
   onReassign,
+  onSendEmail,
+  onSendWhatsApp,
   categories,
   onCategoryChange,
   onBulkDeleteRequest,
@@ -424,6 +430,15 @@ export function LeadsTable({
                 <DropdownMenuItem onClick={() => onAction(row.original)}>
                   <FileText className="mr-2 h-4 w-4" />
                   Add note
+                </DropdownMenuItem>
+
+                <DropdownMenuItem onClick={() => onSendEmail(row.original)}>
+                  <Mail className="mr-2 h-4 w-4" />
+                  Send email
+                </DropdownMenuItem>
+                <DropdownMenuItem onClick={() => onSendWhatsApp(row.original)}>
+                  <MessageCircle className="mr-2 h-4 w-4" />
+                  Send WhatsApp
                 </DropdownMenuItem>
               </>
             )}

@@ -1,19 +1,23 @@
 import dynamic from "next/dynamic"
-import ConsultationSection from "../components/consultation.section"
-import StackCards from "../components/stack-card"
-import ChatbotWrapper from "../components/chatbot-wrapper"
+// import ChatbotWrapper from "../components/chatbot-wrapper"
+// import SeoClient from "./seo-client"
+// import ConsultationSection from "../components/consultation.section"
+// import StackCards from "../components/stack-card"
+// import ChatbotWrapper from "../components/chatbot-wrapper"
 
-const AboutSection = dynamic(() => import("../components/about-section"))
-const PortfolioSection = dynamic(
-  () => import("../components/portfolio-section")
-)
-const DeliverySection = dynamic(() => import("../components/delivery-section"))
-const TechStackSection = dynamic(
-  () => import("../components/teach-stack-section")
-)
-const TestimonialCarousel = dynamic(() => import("../components/testimonial"))
-const FAQSection = dynamic(() => import("../components/faq-section"))
-const ContactSection = dynamic(() => import("../components/contact-section"))
+// const AboutSection = dynamic(() => import("../components/about-section"))
+// const PortfolioSection = dynamic(
+//   () => import("../components/portfolio-section")
+// )
+// const DeliverySection = dynamic(() => import("../components/delivery-section"))
+// const TechStackSection = dynamic(
+//   () => import("../components/teach-stack-section")
+// )
+// const TestimonialCarousel = dynamic(() => import("../components/testimonial"))
+// const FAQSection = dynamic(() => import("../components/faq-section"))
+// const ContactSection = dynamic(() => import("../components/contact-section"))
+const ChatbotWrapper = dynamic(() => import("../components/chatbot-wrapper"))
+const SeoClient = dynamic(() => import("./seo-client"))
 
 export const metadata = {
   title: "Best SEO Services Company in Delhi NCR | Digital Fueled",
@@ -24,7 +28,9 @@ export const metadata = {
 const SeoServicesPage = () => {
   return (
     <main>
-      <ConsultationSection
+      <ChatbotWrapper />
+      <SeoClient />
+      {/* <ConsultationSection
         title={
           <>
             Best SEO Services Company in Delhi NCR –{" "}
@@ -73,7 +79,7 @@ const SeoServicesPage = () => {
       <TestimonialCarousel />
       <FAQSection />
       <ContactSection />
-      <ChatbotWrapper />
+      <ChatbotWrapper /> */}
     </main>
   )
 }
