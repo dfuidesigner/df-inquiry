@@ -28,7 +28,7 @@ export const metadata = {
 const SeoServicesPage = () => {
   return (
     <main>
-      <ChatbotWrapper />
+      {/* <ChatbotWrapper /> */}
       <SeoClient />
       {/* <ConsultationSection
         title={

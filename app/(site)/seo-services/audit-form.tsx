@@ -66,7 +66,9 @@ export function AuditForm({
       if (response.success) {
         router.push("/thank-you")
       } else {
-        toast.error(response.error || "Failed to send message. Please try again.")
+        toast.error(
+          response.error || "Failed to send message. Please try again."
+        )
         setIsSubmitting(false)
       }
     } catch (error) {
@@ -152,21 +154,21 @@ export function AuditForm({
           </label>
 
           <label className="text-xs font-bold text-[#26384f]">
-            What are you looking for?
+            <span className="invisible"> What are you looking for?</span>
             <span className="relative block">
               <select
                 className={`${getFieldClass(!!errors.service)} appearance-none pr-9`}
                 {...register("service")}
               >
-                <option value="">Select Service..</option>
+                {/* <option value="">Select Service..</option>
                 <option value="website-design">
                   Website Design and Development
                 </option>
                 <option value="mobile-app">Mobile App Development</option>
                 <option value="digital-marketing">Digital Marketing</option>
-                <option value="game-development">Game Development</option>
+                <option value="game-development">Game Development</option> */}
                 <option value="SEO">Search Engine Optimization (SEO)</option>
-                <option value="other">Other</option>
+                {/* <option value="other">Other</option> */}
               </select>
               <ChevronDown
                 size={16}
