@@ -3,12 +3,17 @@ import { revalidatePath } from "next/cache"
 import { prisma } from "@/lib/prisma"
 import { contactSchema } from "@/lib/validations"
 
-const allowedOrigins = ["https://www.digitalfueled.com", "http://localhost:3000"]
+const allowedOrigins = [
+  "https://digitalfueled.com",
+  "https://www.digitalfueled.com",
+  "http://localhost:3000",
+]
 
 function getCorsHeaders(origin: string | null) {
   const headers = new Headers({
     "Access-Control-Allow-Methods": "POST, OPTIONS",
     "Access-Control-Allow-Headers": "Content-Type, Authorization",
+    "Vary": "Origin",
   })
 
   if (origin && allowedOrigins.includes(origin)) {
