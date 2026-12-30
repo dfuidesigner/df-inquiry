@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server"
 import { revalidatePath } from "next/cache"
 import { prisma } from "@/lib/prisma"
 import { contactSchema } from "@/lib/validations"
+import { notifyNewLead } from "@/lib/lead-notifications"
 
 const allowedOrigins = [
   "https://digitalfueled.com",
@@ -13,7 +14,7 @@ function getCorsHeaders(origin: string | null) {
   const headers = new Headers({
     "Access-Control-Allow-Methods": "POST, OPTIONS",
     "Access-Control-Allow-Headers": "Content-Type, Authorization",
-    "Vary": "Origin",
+    Vary: "Origin",
   })
 
   if (origin && allowedOrigins.includes(origin)) {
@@ -89,7 +90,7 @@ export async function POST(req: NextRequest) {
 
     const { website, formStart, ...dbData } = formData
 
-    await prisma.inquiry.create({
+    const lead = await prisma.inquiry.create({
       data: {
         ...dbData,
         message: dbData.message || "",
@@ -151,6 +152,13 @@ export async function POST(req: NextRequest) {
     } catch (err) {
       console.error("WhatsApp API Error:", err)
     }
+
+    // Notify the team about the same lead: email (LEAD_NOTIFY_EMAILS,
+    // default digitalfueled@gmail.com) + WhatsApp via WACRM
+    // (LEAD_NOTIFY_WHATSAPP_NUMBERS, default +91 78381 52753).
+    // Never throws — the lead is already saved above, so a mail/WhatsApp
+    // failure must not fail the visitor's submission.
+    await notifyNewLead(lead)
 
     return NextResponse.json(
       {

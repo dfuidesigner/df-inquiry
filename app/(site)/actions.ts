@@ -70,11 +70,11 @@
 
 "use server"
 
-
 import { contactSchema, ContactFormValues } from "@/lib/validations"
 import nodemailer from "nodemailer"
 import { revalidatePath } from "next/cache"
 import { prisma } from "@/lib/prisma"
+import { notifyNewLead } from "@/lib/lead-notifications"
 
 export async function submitContactForm(data: ContactFormValues) {
   try {
@@ -109,7 +109,7 @@ export async function submitContactForm(data: ContactFormValues) {
 
     const { website, formStart, ...dbData } = formData
 
-    await prisma.inquiry.create({
+    const lead = await prisma.inquiry.create({
       data: {
         ...dbData,
         message: dbData.message || "",
@@ -240,6 +240,12 @@ export async function submitContactForm(data: ContactFormValues) {
         wsError
       )
     }
+
+    // Notify the team about the same lead: email (LEAD_NOTIFY_EMAILS,
+    // default digitalfueled@gmail.com) + WhatsApp via WACRM
+    // (LEAD_NOTIFY_WHATSAPP_NUMBERS, default +91 78381 52753).
+    // Never throws — the lead is already saved above.
+    await notifyNewLead(lead)
 
     return { success: true }
   } catch (error) {

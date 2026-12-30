@@ -15,6 +15,8 @@ export async function sendEmail(input: {
   to: string
   subject: string
   message: string
+  /** Optional Reply-To header (e.g. the lead's email on lead alerts). */
+  replyTo?: string
 }) {
   const host = process.env.MAIL_HOST
   const user = process.env.MAIL_USERNAME
@@ -38,6 +40,7 @@ export async function sendEmail(input: {
 
   const info = await transporter.sendMail({
     from: `"${fromName}" <${fromAddress}>`,
+    replyTo: input.replyTo,
     to: input.to,
     subject: input.subject,
     text: input.message,
